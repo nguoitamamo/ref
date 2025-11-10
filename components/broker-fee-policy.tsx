@@ -320,7 +320,7 @@ export default function BrokerFeePolicy() {
       {/* VIP Tier Table */}
       <div className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold " style={{ color: "rgb(249 214 73)" }}>
-          Phí giao dịch trong Broker thì càng VIP cao thì phí giao dịch càng thấp
+          Cấp độ VIP và Hoa hồng từ F1
         </h2>
         <div className="overflow-x-auto rounded-lg border border-slate-700">
           <table className="w-full bg-black">
@@ -446,21 +446,21 @@ export default function BrokerFeePolicy() {
       </div>
 
       {/* Key Benefits */}
+      <h3 className="text-2xl font-bold mb-6" style={{ color: "rgb(249 214 73)" }}>
+        Lợi Ích Chính
+      </h3>
       <div className="bg-slate-900 border border-slate-700 rounded-lg p-8">
-        <h3 className="text-2xl font-bold mb-6" style={{ color: "rgb(249 214 73)" }}>
-          Lợi Ích Chính
-        </h3>
-        <div className="flex gap-6">
 
-          <div className="flex flex-col gap-2">
-            <div className="text-amber-400 text-3xl font-bold">💰</div>
-            <h4 className="font-semibold text-white">Hoa Hồng Cao</h4>
-            <p className="text-gray-400 text-sm">Nhận tới 20% lợi nhuận từ F1 và 10% từ F2</p>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="flex flex-col gap-2 bg-slate-800 p-4 rounded-lg hover:bg-slate-700 transition-colors">
+            <div className="text-amber-400 text-3xl font-bold text-center">💰</div>
+            <h4 className="font-semibold text-white text-center">Hoa Hồng Cao</h4>
+            <p className="text-gray-400 text-sm text-center">Nhận tới 20% lợi nhuận từ F1 và 10% từ F2</p>
           </div>
-          <div className="flex flex-col gap-2">
-            <div className="text-amber-400 text-3xl font-bold">⚡</div>
-            <h4 className="font-semibold text-white">Rút Tiền Nhanh</h4>
-            <p className="text-gray-400 text-sm">Quy trình rút tiền: USDI → AIEX → USDT ( thủ công )</p>
+          <div className="flex flex-col gap-2 bg-slate-800 p-4 rounded-lg hover:bg-slate-700 transition-colors">
+            <div className="text-amber-400 text-3xl font-bold text-center">⚡</div>
+            <h4 className="font-semibold text-white text-center">Rút Tiền Nhanh</h4>
+            <p className="text-gray-400 text-sm text-center">Quy trình rút tiền: USDI → AIEX → USDT ( thủ công )</p>
           </div>
         </div>
       </div>
