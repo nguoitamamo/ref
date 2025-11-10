@@ -9,7 +9,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: 'Thu Nhập Hoa Hồng',
   description: 'Thu Nhập Hoa Hồng từ các sàn điện tử ....',
-  generator: 'v0.app',
+  generator: 'v0.app  ',
 }
 
 export default function RootLayout({

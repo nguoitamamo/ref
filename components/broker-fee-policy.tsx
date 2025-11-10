@@ -9,52 +9,34 @@ export default function BrokerFeePolicy() {
 
   const vipTiers = [
     {
-      level: "VIP 0",
-      makerTaker: "0.125%/0.125%",
-      number: "0%",
-      dailyVolume: "0 USDT",
-      thirtyDayVolume: "> 0 USDT",
-      tokenHolding: "> 0",
-    },
-    {
       level: "VIP 1",
-      makerTaker: "0.1%/0.1%",
-      number: "5%",
-      dailyVolume: "> 30,000 USDT",
-      thirtyDayVolume: "> 500,000 USDT",
-      tokenHolding: "> 4,852",
+      commission: "10%",
+      balance: "> 30,000 USDT",
     },
     {
       level: "VIP 2",
-      makerTaker: "0.08%/0.08%",
-      number: "10%",
-      dailyVolume: "30,000 - 50,000 USDT",
-      thirtyDayVolume: "500,000 - 2,000,000 USDT",
-      tokenHolding: "4,852 - 8,758",
+      commission: "12%",
+      balance: "30,000 - 100,000 USDT",
     },
     {
       level: "VIP 3",
-      makerTaker: "0.065%/0.065%",
-      number: "14%",
-      dailyVolume: "50,000 - 250,000 USDT",
-      thirtyDayVolume: "2,000,000 - 8,000,000 USDT",
-      tokenHolding: "8,758 - 32,557",
+      commission: "14%",
+      balance: "100,000 - 250,000 USDT",
     },
     {
       level: "VIP 4",
-      makerTaker: "0.052%/0.05%",
-      number: "17%",
-      dailyVolume: "250,000 - 750,000 USDT",
-      thirtyDayVolume: "8,000,000 - 30,000,000 USDT",
-      tokenHolding: "32,557 - 125,321",
+      commission: "16%",
+      balance: "250,000 - 750,000 USDT",
     },
     {
       level: "VIP 5",
-      makerTaker: "0.035%/0.04%",
-      number: "20%",
-      dailyVolume: "750,000 - 2,000,000 USDT",
-      thirtyDayVolume: "30,000,000 - 50,000,000 USDT",
-      tokenHolding: "125,321 - 320,190",
+      commission: "18%",
+      balance: "750,000 - 1,300,000 USDT",
+    },
+    {
+      level: "VIP 6",
+      commission: "20%",
+      balance: "> 1,300,000 USDT",
     },
   ]
 
@@ -341,26 +323,17 @@ export default function BrokerFeePolicy() {
           Phí giao dịch trong Broker thì càng VIP cao thì phí giao dịch càng thấp
         </h2>
         <div className="overflow-x-auto rounded-lg border border-slate-700">
-          <table className="w-full">
+          <table className="w-full bg-black">
             <thead>
               <tr className="bg-slate-900 border-b border-slate-700">
                 <th className="px-6 py-4 text-left font-semibold" style={{ color: "rgb(249 214 73)" }}>
                   Các Cấp VIP
                 </th>
                 <th className="px-6 py-4 text-left font-semibold" style={{ color: "rgb(249 214 73)" }}>
-                  Maker/Taker
-                </th>
-                <th className="px-6 py-4 text-left font-semibold" style={{ color: "rgb(249 214 73)" }}>
                   Hoa hồng từ lợi nhuận F1
                 </th>
                 <th className="px-6 py-4 text-left font-semibold" style={{ color: "rgb(249 214 73)" }}>
-                  Tổng số dư từ các F1
-                </th>
-                <th className="px-6 py-4 text-left font-semibold" style={{ color: "rgb(249 214 73)" }}>
-                  Khối lượng giao dịch trong 30 ngày
-                </th>
-                <th className="px-6 py-4 text-left font-semibold" style={{ color: "rgb(249 214 73)" }}>
-                  Số dư token sàn 30 ngày
+                  Tổng số dư từ các F1 tham gia Broker
                 </th>
               </tr>
             </thead>
@@ -368,15 +341,11 @@ export default function BrokerFeePolicy() {
               {vipTiers.map((tier, index) => (
                 <tr
                   key={index}
-                  className={`border-b border-slate-700 transition-colors hover:bg-slate-800/50 ${index % 2 === 0 ? "bg-slate-950" : "bg-slate-900/30"
-                    }`}
+                  className={`border-b border-slate-700 transition-colors hover:border-amber-400`}
                 >
                   <td className="px-6 py-4 font-semibold text-white">{tier.level}</td>
-                  <td className="px-6 py-4 text-gray-200">{tier.makerTaker}</td>
-                  <td className="px-6 py-4 text-gray-200">{tier.number}</td>
-                  <td className="px-6 py-4 text-gray-200">{tier.dailyVolume}</td>
-                  <td className="px-6 py-4 text-gray-200">{tier.thirtyDayVolume}</td>
-                  <td className="px-6 py-4 text-gray-200">{tier.tokenHolding}</td>
+                  <td className="px-6 py-4 text-gray-200">{tier.commission}</td>
+                  <td className="px-6 py-4 text-gray-200">{tier.balance}</td>
                 </tr>
               ))}
             </tbody>
@@ -396,8 +365,8 @@ export default function BrokerFeePolicy() {
                 1
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Nạp USDT vào ví Funding</h4>
-                <p className="text-sm">Người dùng bắt đầu bằng cách nạp USDT vào ví Funding trên sàn</p>
+                <h4 className="font-semibold text-white mb-1">NẠP USDT</h4>
+                <p className="text-sm">Nạp USDT vào Ví Giao dịch của bạn. Đây là cổng thanh khoản đầu vào tiêu chuẩn.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -405,8 +374,8 @@ export default function BrokerFeePolicy() {
                 2
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Tham gia Broker</h4>
-                <p className="text-sm">Nhấn nút "Tham gia Broker" để bắt đầu</p>
+                <h4 className="font-semibold text-white mb-1">MUA AIEX</h4>
+                <p className="text-sm">Sử dụng USDT từ Ví Giao dịch để mua Token AIEX trên Spot của chúng tôi. AIEX là token tiện ích trung tâm, cung cấp quyền truy cập vào hệ sinh thái.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -414,8 +383,8 @@ export default function BrokerFeePolicy() {
                 3
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Chuyển đổi USDT sang USDI</h4>
-                <p className="text-sm">Hệ thống tự động chuyển đổi USDT sang USDI – đơn vị tiền tệ nội bộ</p>
+                <h4 className="font-semibold text-white mb-1">HOÁN ĐỔI SANG USDI</h4>
+                <p className="text-sm">Hoán đổi (Swap) Token AIEX của bạn sang USDI. USDI là điểm thưởng từ sàn giao dịch Aicex được dùng cho mọi hoạt động đầu tư.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -423,8 +392,8 @@ export default function BrokerFeePolicy() {
                 4
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Giao dịch và Copy Trade</h4>
-                <p className="text-sm">Bắt đầu giao dịch hoặc sao chép các nhà giao dịch khác để tối ưu lợi nhuận</p>
+                <h4 className="font-semibold text-white mb-1">ĐẦU TƯ & NHẬN LỢI NHUẬN</h4>
+                <p className="text-sm">Sử dụng USDI để đầu tư vào các Gói Broker. Lợi nhuận sẽ được hạch toán và trả về Ví của bạn bằng USDI.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -432,8 +401,8 @@ export default function BrokerFeePolicy() {
                 5
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Rút Lợi Nhuận</h4>
-                <p className="text-sm">Nhấn "Rút về ví" để chuyển đổi USDI → AIEX → USDT về ví Funding ( thủ công )</p>
+                <h4 className="font-semibold text-white mb-1">RÚT LỢI NHUẬN</h4>
+                <p className="text-sm">Thực hiện quy trình rút tiền: Hoán đổi USDI sang AIEX, sau đó hoán đổi AIEX sang USDT và rút về ví bên ngoài của bạn.</p>
               </div>
             </div>
           </div>
@@ -481,12 +450,8 @@ export default function BrokerFeePolicy() {
         <h3 className="text-2xl font-bold mb-6" style={{ color: "rgb(249 214 73)" }}>
           Lợi Ích Chính
         </h3>
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="flex flex-col gap-2">
-            <div className="text-amber-400 text-3xl font-bold">📊</div>
-            <h4 className="font-semibold text-white">Phí Cạnh Tranh</h4>
-            <p className="text-gray-400 text-sm">Phí giao dịch giảm dần theo mức VIP</p>
-          </div>
+        <div className="flex gap-6">
+
           <div className="flex flex-col gap-2">
             <div className="text-amber-400 text-3xl font-bold">💰</div>
             <h4 className="font-semibold text-white">Hoa Hồng Cao</h4>
